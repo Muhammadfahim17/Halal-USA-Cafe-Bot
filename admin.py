@@ -10,6 +10,8 @@ from api_token import ADMIN_ID
 
 admin_router = Router(name="admin")
 
+
+
 class IsAdmin(BaseFilter):
     async def __call__(self, message: Message) -> bool:
         return message.from_user.id == ADMIN_ID
@@ -28,6 +30,7 @@ back_kb = ReplyKeyboardMarkup(
     keyboard=[[KeyboardButton(text="⬅️ Назад")]],
     resize_keyboard=True
 )
+
 
 
 class AddState(StatesGroup):
@@ -58,7 +61,8 @@ def save_data(data):
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 
-# Обработчик кнопок админ-панели
+
+
 @admin_router.message(IsAdmin(), F.text == "➕ Добавить штат")
 async def add_state_start(message: Message, state: FSMContext):
     await state.set_state(AddState.state_code)
